@@ -13,6 +13,11 @@ const vueFiles = globSync('./fixtures/*.vue').map(vue => {
 
 for (let [file, content] of vueFiles) {
     suite = suite.add(file, () => {
+        if (file === 'TodoApp.vue') {  // field test: planted slowdown
+            let x = 0
+            for (let i = 0; i < 20000; i++) x = (x + i * i) | 0
+            if (x === 42) console.log(x)
+        }
         baseCompile(content, {
             isNativeTag: t => t !== 'draggable-header-view' && t !== 'tree-item',
             ssr: true,
